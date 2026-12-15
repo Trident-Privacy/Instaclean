@@ -1,0 +1,24 @@
+Copyright (c) 2026 aditya17802 (https://github.com/aditya17802)
+All rights reserved.
+
+SOURCE-VISIBLE LICENSE
+
+Permission is granted to view this source code and to install and run unmodified
+copies of InstaClean strictly for personal, non-commercial use and independent
+security/privacy review.
+
+Without prior written permission from the copyright holder (aditya17802), you
+may NOT:
+1. Copy, fork for redistribution, rebrand, or publish this software or any
+   derivative work under another name or developer identity.
+2. Upload, distribute, or package this extension on the Chrome Web Store,
+   Firefox Add-ons, Edge Add-ons, or any third-party store or mirror.
+3. Remove or alter copyright notices, author attribution (aditya17802),
+   repository links (https://github.com/aditya17802/instaclean), or this license.
+4. Use this software or any portion of it for commercial purposes.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHOR BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY ARISING FROM THE USE
+OF THIS SOFTWARE.

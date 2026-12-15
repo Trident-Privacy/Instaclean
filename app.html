@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>InstaClean</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="icons/icon48.png" alt="InstaClean" class="brand-icon" width="28" height="28">
+        <div>
+          <h1>InstaClean</h1>
+          <span class="subtitle">by <strong>aditya17802</strong> · Local only · RAM session · instagram.com only</span>
+        </div>
+      </div>
+      <div class="topbar-right">
+        <div id="userBadge" class="user-badge hidden">
+          <span class="status-dot"></span>
+          <span id="userLabel">Connected</span>
+        </div>
+        <button id="lockBtn" class="btn btn-ghost hidden" type="button" title="Clear session from RAM and disconnect">
+          Lock / Clear Session
+        </button>
+      </div>
+    </header>
+
+    <main id="authView" class="card auth-card">
+      <h2>Connect to Instagram Web</h2>
+      <p class="muted">
+        InstaClean runs 100% locally in your browser with zero external servers. Your session cookie is never stored, capture locks automatically when this tab closes, and access is restricted strictly to <code>https://www.instagram.com</code>.
+      </p>
+
+      <div id="authStatus" class="notice">Open instagram.com (logged in), then click "Open Likes, Comments &amp; DM Tools Directly" or "Detect Session Now" (for Unfollow/Followers).</div>
+
+      <div class="row-actions">
+        <button id="openActivityOnlyBtn" class="btn btn-primary" type="button">Open Likes, Comments &amp; DM Tools</button>
+        <button id="detectSessionBtn" class="btn btn-secondary" type="button">Detect Session (Unfollow)</button>
+        <button id="reloadIgBtn" class="btn btn-ghost" type="button">Open / Refresh Instagram Tab</button>
+      </div>
+    </main>
+
+    <main id="appView" class="hidden">
+      <nav class="tabs" role="tablist">
+        <button class="tab active" data-tab="likes" role="tab" aria-selected="true" type="button">
+          Like Remover
+        </button>
+        <button class="tab" data-tab="comments" role="tab" aria-selected="false" type="button">
+          Comment Remover
+        </button>
+        <button class="tab" data-tab="dms" role="tab" aria-selected="false" type="button">
+          Unsend &amp; Delete DMs
+        </button>
+        <button class="tab" data-tab="people" role="tab" aria-selected="false" type="button">
+          Unfollow / Followers
+        </button>
+        <button class="tab" data-tab="export" role="tab" aria-selected="false" type="button">
+          Export DMs
+        </button>
+      </nav>
+
+      <section id="progressBarBox" class="card progress-box hidden" aria-live="polite">
+        <div class="progress-head">
+          <strong id="progressTitle">Running...</strong>
+          <span id="progressStats" class="mono small">0 / 0</span>
+        </div>
+        <progress id="progressBar" value="0" max="100"></progress>
+        <div class="progress-controls">
+          <span id="progressDetail" class="muted small"></span>
+          <div class="btn-group">
+            <button id="pauseBtn" class="btn btn-secondary btn-sm" type="button">Pause</button>
+            <button id="resumeBtn" class="btn btn-primary btn-sm hidden" type="button">Resume</button>
+            <button id="stopBtn" class="btn btn-danger btn-sm" type="button">Stop</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-likes" class="card tab-panel">
+        <div class="panel-head">
+          <div>
+            <h2>Like Remover (Your Activity)</h2>
+            <p class="muted small">
+              Automatically navigates to <code>instagram.com/your_activity/interactions/likes/</code>, clicks <strong>Select</strong>, ticks posts in batches, and clicks <strong>Unlike</strong>.
+            </p>
+          </div>
+          <button id="openLikesPageBtn" class="btn btn-secondary btn-sm" type="button">Open Likes Page</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Items per Batch (1–25)
+            <input id="likesBatchSize" type="number" min="1" max="25" value="10">
+          </label>
+          <label>
+            Max Batches (0 = until empty)
+            <input id="likesMaxBatches" type="number" min="0" max="500" value="10">
+          </label>
+          <label>
+            Delay Between Batches (ms)
+            <input id="likesDelay" type="number" min="2000" max="60000" step="500" value="4000">
+          </label>
+        </div>
+
+        <div class="action-footer">
+          <span class="muted small">Uses Instagram's native Your Activity UI with automatic rate-limit stop.</span>
+          <button id="startLikesBtn" class="btn btn-danger" type="button">Start Removing Likes</button>
+        </div>
+      </section>
+
+      <section id="tab-comments" class="card tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Comment Remover (Your Activity)</h2>
+            <p class="muted small">
+              Automatically navigates to <code>instagram.com/your_activity/interactions/comments/</code>, clicks <strong>Select</strong>, ticks comments in batches, and clicks <strong>Delete</strong>.
+            </p>
+          </div>
+          <button id="openCommentsPageBtn" class="btn btn-secondary btn-sm" type="button">Open Comments Page</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Comments per Batch (1–25)
+            <input id="commentsBatchSize" type="number" min="1" max="25" value="10">
+          </label>
+          <label>
+            Max Batches (0 = until empty)
+            <input id="commentsMaxBatches" type="number" min="0" max="500" value="10">
+          </label>
+          <label>
+            Delay Between Batches (ms)
+            <input id="commentsDelay" type="number" min="2000" max="60000" step="500" value="4000">
+          </label>
+        </div>
+
+        <div class="action-footer">
+          <span class="muted small">Uses Instagram's native Your Activity UI with automatic rate-limit stop.</span>
+          <button id="startCommentsBtn" class="btn btn-danger" type="button">Start Deleting Comments</button>
+        </div>
+      </section>
+
+      <section id="tab-dms" class="tab-panel hidden">
+        <div class="card">
+          <div class="panel-head">
+            <div>
+              <h2>Unsend Own Messages (Instagram Direct)</h2>
+              <p class="muted small">
+                Step 1: Click <strong>Open Instagram DMs</strong> and click the conversation you want to clean (URL becomes <code>instagram.com/direct/t/...</code>).<br>
+                Step 2: Click <strong>Unsend My Messages in Open Chat</strong> — InstaClean hovers each of your sent messages, clicks <strong>More → Unsend → Confirm</strong>, and scrolls up automatically.
+              </p>
+            </div>
+            <div class="btn-group">
+              <button id="inspectDirectBtn" class="btn btn-ghost btn-sm" type="button">Inspect Chat</button>
+              <button id="openDirectInboxBtn" class="btn btn-secondary btn-sm" type="button">Open Instagram DMs</button>
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <label>
+              Keyword Filter (optional)
+              <input id="unsendKeyword" type="text" placeholder="Only unsend messages containing...">
+            </label>
+            <label>
+              Max Messages (0 = all)
+              <input id="unsendMaxMessages" type="number" min="0" max="5000" value="0">
+            </label>
+            <label>
+              Delay Between Messages (ms)
+              <input id="unsendDelay" type="number" min="1000" max="30000" step="250" value="1800">
+            </label>
+          </div>
+
+          <div class="action-footer">
+            <span class="muted small">Works natively on Instagram Direct Web (no deprecated REST API).</span>
+            <button id="startUnsendBtn" class="btn btn-danger" type="button">Unsend My Messages in Open Chat</button>
+          </div>
+        </div>
+
+        <div class="card danger-card">
+          <div class="panel-head">
+            <div>
+              <h2>Delete Open Chat Thread</h2>
+              <p class="muted small">
+                Opens the Details (<strong>i</strong>) drawer on your currently open <code>instagram.com/direct/t/...</code> conversation and clicks <strong>Delete chat → Delete</strong>.
+              </p>
+            </div>
+          </div>
+
+          <div class="action-footer">
+            <span class="muted small">Removes the currently open chat from your Instagram inbox.</span>
+            <button id="deleteOpenChatBtn" class="btn btn-danger" type="button">Delete Open Chat Thread</button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-people" class="card tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Mass Unfollow &amp; Remove Followers</h2>
+            <p class="muted small">Tick accounts to unfollow or remove from your followers with conservative rate-limit pacing.</p>
+          </div>
+          <div class="btn-group">
+            <button id="loadMorePeopleBtn" class="btn btn-secondary btn-sm hidden" type="button">Load More</button>
+            <button id="refreshPeopleBtn" class="btn btn-secondary btn-sm" type="button">Load List</button>
+          </div>
+        </div>
+
+        <div class="pill-bar" id="peopleModeBar">
+          <button class="pill active" data-mode="following" type="button">Following (<span id="countFollowing">0</span>)</button>
+          <button class="pill" data-mode="followers" type="button">Followers (<span id="countFollowers">0</span>)</button>
+        </div>
+
+        <div class="toolbar">
+          <input id="peopleSearch" type="search" placeholder="Filter by username, full name, or ID...">
+          <button id="peopleSelectAll" class="btn btn-secondary btn-sm" type="button">Select All Visible</button>
+          <button id="peopleClearSel" class="btn btn-ghost btn-sm" type="button">Clear</button>
+        </div>
+
+        <div id="peopleList" class="item-list" role="list"></div>
+
+        <div class="action-footer">
+          <label class="delay-field">
+            Delay (ms)
+            <input id="peopleDelay" type="number" min="1500" max="60000" step="250" value="2500">
+          </label>
+          <div class="btn-group">
+            <span id="peopleSelectedCount" class="muted small">0 selected</span>
+            <button id="removePeopleBtn" class="btn btn-danger" type="button" disabled>
+              Unfollow Selected
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <section id="tab-export" class="card tab-panel hidden">
+        <div class="panel-head">
+          <div>
+            <h2>Export Open DM Chat Locally</h2>
+            <p class="muted small">Open a conversation on <code>instagram.com/direct/inbox/</code> (scroll up to load older messages), then export it locally as JSON, formula-safe CSV, or Plain Text.</p>
+          </div>
+          <button id="openExportDirectBtn" class="btn btn-secondary btn-sm" type="button">Open Instagram DMs</button>
+        </div>
+
+        <div class="form-grid">
+          <label>
+            Format
+            <select id="exportFormat">
+              <option value="json">JSON (.json)</option>
+              <option value="csv">CSV (.csv)</option>
+              <option value="txt">Plain Text (.txt)</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="action-footer">
+          <span class="muted small">Files are generated in-browser with zero external requests.</span>
+          <button id="startExportBtn" class="btn btn-primary" type="button">Export Open Chat Locally</button>
+        </div>
+      </section>
+
+      <section class="card log-card">
+        <div class="log-head">
+          <h3>Activity Log</h3>
+          <div class="btn-group">
+            <button id="copyLogBtn" class="btn btn-ghost btn-sm" type="button">Copy</button>
+            <button id="clearLogBtn" class="btn btn-ghost btn-sm" type="button">Clear</button>
+          </div>
+        </div>
+        <div id="logBox" class="log-box mono" aria-live="off"></div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <span>InstaClean v1.3.0 · Developed by <strong>aditya17802</strong></span>
+      <a href="https://github.com/aditya17802/instaclean" target="_blank" rel="noopener noreferrer">github.com/aditya17802/instaclean</a>
+    </footer>
+  </div>
+
+  <div id="confirmModal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+    <div class="modal">
+      <h3 id="confirmTitle">Confirm Action</h3>
+      <p id="confirmBody" class="muted"></p>
+      <div class="modal-actions">
+        <button id="confirmCancelBtn" class="btn btn-secondary" type="button">Cancel</button>
+        <button id="confirmOkBtn" class="btn btn-danger" type="button">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="api.js"></script>
+  <script src="runner.js"></script>
+  <script src="exporter.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
