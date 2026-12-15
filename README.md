@@ -16,7 +16,7 @@ Developed by **[aditya]**.
 - **Safety Brakes:** Conservative default delays (2000–2500ms + jitter) and automatic stop on Instagram `429` / `challenge_required` / `checkpoint_required` responses.
 
 ## Installation (Brave / Chrome / Edge)
-1. Extract `instaclean-hardened.zip`.
+1. Extract `instaclean-trident-privacy.zip`.
 2. Open `brave://extensions` or `chrome://extensions` and enable **Developer mode**.
 3. Click **Load unpacked** and select the `instaclean` folder.
 4. Open `https://www.instagram.com/` (logged in), click the **InstaClean** toolbar icon, and click **Detect Session Now**.
