@@ -1,7 +1,7 @@
 # InstaClean
 
 **Hardened, local-only Instagram Web cleaner for Brave & Chromium (Manifest V3).**  
-Developed by **[aditya17802](https://github.com/aditya17802)**.
+Developed by **[aditya]**.
 
 ## Features
 - **Mass Unfollow & Remove Followers:** Load your Following or Followers list, tick specific accounts (or Select All Visible), and unfollow or remove followers in bulk.
